@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mehak Javaid — Meta & TikTok Ads Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root{
+  --ink:#0B1120;
+  --ink2:#2A3550;
+  --muted:#6B7A99;
+  --blue:#1A56A0;
+  --blue2:#2E75B6;
+  --sky:#4FA3E0;
+  --ice:#EBF4FC;
+  --white:#FFFFFF;
+  --accent:#F4A300;
+  --card:#F8FBFF;
+  --border:#D6E8F7;
+  --radius:14px;
+  --ff-head:'Syne',sans-serif;
+  --ff-body:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ff-body);background:var(--white);color:var(--ink);line-height:1.65;font-size:16px;overflow-x:hidden;}
+
+/* ── UTILS ── */
+.container{max-width:960px;margin:0 auto;padding:0 28px;}
+.tag{display:inline-block;font-family:var(--ff-head);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:40px;background:var(--ice);color:var(--blue2);border:1px solid var(--border);}
+.tag.accent{background:#FFF8E6;color:#B07500;border-color:#F4C96A;}
+.section-label{font-family:var(--ff-head);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--sky);margin-bottom:10px;}
+.section-title{font-family:var(--ff-head);font-size:clamp(26px,4vw,34px);font-weight:800;color:var(--ink);line-height:1.2;margin-bottom:18px;}
+.divider{width:48px;height:3px;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:4px;margin-bottom:28px;}
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hero{
+  background:linear-gradient(145deg,#0B1120 0%,#0F2040 55%,#122848 100%);
+  padding:80px 0 72px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 700px 500px at 80% 50%,rgba(79,163,224,.13),transparent);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;}
+.hero-eyebrow{font-family:var(--ff-head);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin-bottom:16px;}
+.hero-name{font-family:var(--ff-head);font-size:clamp(36px,6vw,58px);font-weight:800;color:var(--white);line-height:1.05;margin-bottom:14px;}
+.hero-name span{color:var(--sky);}
+.hero-role{font-family:var(--ff-head);font-size:clamp(14px,2vw,17px);font-weight:600;color:rgba(255,255,255,.55);margin-bottom:24px;letter-spacing:.03em;}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.7);max-width:540px;line-height:1.75;margin-bottom:32px;}
+.hero-contacts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px;}
+.hero-contacts a{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;color:rgba(255,255,255,.75);text-decoration:none;
+  padding:8px 16px;border:1px solid rgba(255,255,255,.15);border-radius:40px;
+  transition:all .2s;font-family:var(--ff-head);font-weight:600;
+}
+.hero-contacts a:hover{background:rgba(255,255,255,.1);color:var(--white);border-color:rgba(255,255,255,.35);}
+.hero-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;min-width:200px;}
+.hero-kpi{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:18px 16px;text-align:center;
+  backdrop-filter:blur(8px);
+}
+.hero-kpi .val{font-family:var(--ff-head);font-size:26px;font-weight:800;color:var(--sky);line-height:1;}
+.hero-kpi .lbl{font-size:10px;color:rgba(255,255,255,.5);margin-top:5px;letter-spacing:.05em;text-transform:uppercase;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(79,163,224,.12);border:1px solid rgba(79,163,224,.25);
+  border-radius:40px;padding:8px 18px;
+  font-family:var(--ff-head);font-size:11px;font-weight:700;color:var(--sky);
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.pulse{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.4);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.35);}50%{box-shadow:0 0 0 7px rgba(74,222,128,0);}}
+
+/* ── METRICS STRIP ─────────────────────────────────────────────── */
+.metrics{background:var(--blue);padding:44px 0;}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.metric-item{text-align:center;padding:8px 16px;border-right:1px solid rgba(255,255,255,.15);}
+.metric-item:last-child{border-right:none;}
+.metric-val{font-family:var(--ff-head);font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--white);line-height:1;}
+.metric-sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:6px;letter-spacing:.05em;text-transform:uppercase;}
+.metric-note{font-size:10px;color:rgba(255,255,255,.4);margin-top:4px;}
+
+/* ── SECTION BASE ── */
+section{padding:72px 0;}
+section.alt{background:var(--card);}
+
+/* ── ABOUT ─────────────────────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.about-body{font-size:15.5px;color:var(--ink2);line-height:1.8;}
+.about-body p+p{margin-top:16px;}
+.about-body strong{color:var(--blue);font-weight:600;}
+.pillars{display:flex;flex-direction:column;gap:14px;}
+.pillar{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;
+}
+.pillar-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+.pillar-title{font-family:var(--ff-head);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.pillar-desc{font-size:13px;color:var(--muted);line-height:1.55;}
+
+/* ── CASE STUDIES ─────────────────────────────────────────────── */
+.cs-card{
+  background:var(--white);border:1px solid var(--border);border-radius:20px;
+  margin-bottom:36px;overflow:hidden;
+  box-shadow:0 2px 16px rgba(26,86,160,.05);
+}
+.cs-header{
+  padding:32px 36px 28px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:20px;
+}
+.cs-num{
+  font-family:var(--ff-head);font-size:42px;font-weight:800;
+  color:var(--ice);line-height:1;flex-shrink:0;user-select:none;
+  -webkit-text-stroke:2px var(--border);
+}
+.cs-meta{flex:1;}
+.cs-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.cs-title{font-family:var(--ff-head);font-size:22px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.cs-subtitle{font-size:14px;color:var(--muted);}
+.cs-body{padding:32px 36px;}
+.cs-kpis{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;
+  margin-bottom:28px;
+}
+.cs-kpi{
+  background:var(--ice);border:1px solid var(--border);border-radius:10px;
+  padding:16px;text-align:center;
+}
+.cs-kpi .v{font-family:var(--ff-head);font-size:22px;font-weight:800;color:var(--blue);line-height:1;}
+.cs-kpi .l{font-size:11px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.05em;}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.cs-block-title{font-family:var(--ff-head);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;}
+.cs-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.cs-list li{display:flex;gap:10px;font-size:14px;color:var(--ink2);line-height:1.55;}
+.cs-list li::before{content:'▸';color:var(--blue);flex-shrink:0;margin-top:1px;}
+.cs-outcome{
+  margin-top:24px;padding:20px 24px;
+  background:linear-gradient(135deg,#EBF4FC,#F0F7FF);
+  border:1px solid var(--border);border-radius:12px;
+  border-left:4px solid var(--blue);
+}
+.cs-outcome-title{font-family:var(--ff-head);font-size:12px;font-weight:700;color:var(--blue2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.cs-outcome p{font-size:14px;color:var(--ink2);line-height:1.65;}
+.cs-note{font-size:12px;color:var(--muted);font-style:italic;margin-top:10px;}
+.campaign-table{width:100%;border-collapse:collapse;margin-top:16px;}
+.campaign-table th{font-family:var(--ff-head);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:8px 12px;text-align:left;border-bottom:2px solid var(--border);}
+.campaign-table td{font-size:13px;padding:10px 12px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:middle;}
+.campaign-table tr:last-child td{border-bottom:none;}
+.campaign-table .highlight td{background:rgba(26,86,160,.04);}
+.campaign-table .best{color:var(--blue);font-weight:700;font-family:var(--ff-head);}
+.badge-best{display:inline-block;background:var(--blue);color:var(--white);font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;font-family:var(--ff-head);letter-spacing:.04em;text-transform:uppercase;margin-left:6px;vertical-align:middle;}
+
+/* ── SKILLS ────────────────────────────────────────────────────── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.skill-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;
+}
+.skill-card-icon{font-size:26px;margin-bottom:12px;}
+.skill-card-title{font-family:var(--ff-head);font-size:14px;font-weight:700;color:var(--ink);margin-bottom:14px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.skill-tag{font-size:11.5px;background:var(--ice);color:var(--blue2);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-family:var(--ff-head);font-weight:600;}
+
+/* ── PHILOSOPHY ─────────────────────────────────────────────────── */
+.philosophy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.p-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;border-top:3px solid var(--blue);
+}
+.p-card-num{font-family:var(--ff-head);font-size:32px;font-weight:800;color:var(--ice);margin-bottom:8px;-webkit-text-stroke:1px var(--border);}
+.p-card-title{font-family:var(--ff-head);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;}
+.p-card-desc{font-size:14px;color:var(--muted);line-height:1.65;}
+
+/* ── CTA ────────────────────────────────────────────────────────── */
+.cta{background:linear-gradient(145deg,#0B1120,#0F2040);padding:72px 0;text-align:center;}
+.cta h2{font-family:var(--ff-head);font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--white);margin-bottom:14px;}
+.cta p{font-size:15px;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 36px;}
+.cta-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--ff-head);font-size:13px;font-weight:700;letter-spacing:.04em;
+  padding:14px 28px;border-radius:40px;text-decoration:none;transition:all .2s;
+}
+.btn-primary{background:var(--blue);color:var(--white);}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.25);}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:720px){
+  .hero-grid,.about-grid,.cs-grid,.skills-grid,.philosophy-grid{grid-template-columns:1fr;}
+  .hero-kpis{grid-template-columns:repeat(4,1fr);}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+  .metric-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.1);padding:16px;}
+  .cs-header{flex-direction:column;gap:12px;}
+  .cs-num{font-size:28px;}
+}
+@media(max-width:480px){
+  .hero-kpis{grid-template-columns:repeat(2,1fr);}
+  .cs-kpis{grid-template-columns:repeat(2,1fr);}
+  .metrics-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ── ANIMATE IN ─────────────────────────────────────────────────── */
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="pulse"></span>Available for New Roles</div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Performance Marketing Portfolio</div>
+        <h1 class="hero-name">Mehak<br><span>Javaid</span></h1>
+        <div class="hero-role">Meta & TikTok Ads Specialist &nbsp;·&nbsp; E-Commerce Growth &nbsp;·&nbsp; WhatsApp Funnels</div>
+        <p class="hero-desc">I build and manage paid advertising systems that generate measurable results — from WhatsApp conversions to ROAS-positive e-commerce campaigns. Currently managing live Meta & TikTok ad accounts for a UAE kitchen brand.</p>
+        <div class="hero-contacts">
+          <a href="mailto:marketingbymehak@gmail.com">✉ marketingbymehak@gmail.com</a>
+          <a href="https://wa.me/923365472280">💬 WhatsApp</a>
+          <a href="https://linkedin.com/in/trackwithmehak" target="_blank">🔗 LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-kpis">
+        <div class="hero-kpi"><div class="val">0.40</div><div class="lbl">Best CPR (AED)</div></div>
+        <div class="hero-kpi"><div class="val">2.41%</div><div class="lbl">Best CTR</div></div>
+        <div class="hero-kpi"><div class="val">1,053+</div><div class="lbl">WA Convs.</div></div>
+        <div class="hero-kpi"><div class="val">~9x</div><div class="lbl">Team ROAS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ METRICS STRIP ══════════════════════════════════════════════ -->
+<div class="metrics">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-item fade-in">
+        <div class="metric-val">45,162</div>
+        <div class="metric-sub">Total Reach</div>
+        <div class="metric-note">Waliqsa brand, May 2026</div>
+      </div>
+      <div class="metric-item fade-in">
+        <div class="metric-val">0.81 AED</div>
+        <div class="metric-sub">Avg. CPA</div>
+        <div class="metric-note">Messaging conversations</div>
+      </div>
+      <div class="metric-item fade-in">
+        <div class="metric-val">PKR 5.7M+</div>
+        <div class="metric-sub">Revenue (Team)</div>
+        <div class="metric-note">Internship — e-commerce brand</div>
+      </div>
+      <div class="metric-item fade-in">
+        <div class="metric-val">4</div>
+        <div class="metric-sub">Brands Managed</div>
+        <div class="metric-note">UAE + Pakistan markets</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-in">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">I Build Ad Systems.<br>Not Just Ad Sets.</h2>
+        <div class="divider"></div>
+        <div class="about-body">
+          <p>I'm a Meta & TikTok Ads Specialist focused on <strong>e-commerce performance marketing</strong> — specifically in UAE and Pakistan markets. I don't run ads in isolation. I think in funnels, test in systems, and optimize with data.</p>
+          <p>My background spans solo brand management (Waliqsa, wedding brand), team-based performance environments (internship with PKR 5.7M+ revenue), and offline-to-online brand launches (UAE tech retail). Each taught me something different about how sustainable ad performance is actually built.</p>
+          <p>I specialize in <strong>WhatsApp-based conversion funnels</strong> — a model common in UAE and MENA e-commerce where buyers prefer messaging over checkout pages. I understand how to optimize for conversation quality, not just volume.</p>
+        </div>
+      </div>
+      <div class="pillars fade-in">
+        <div class="pillar">
+          <div class="pillar-icon">🎯</div>
+          <div>
+            <div class="pillar-title">Campaign Architecture</div>
+            <div class="pillar-desc">ABO & CBO structures aligned to funnel stage and objective — not one-size-fits-all setups.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🧪</div>
+          <div>
+            <div class="pillar-title">Creative Testing</div>
+            <div class="pillar-desc">Hook-first creatives, systematic angle testing, and content direction based on organic signal validation.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📊</div>
+          <div>
+            <div class="pillar-title">Data-Driven Decisions</div>
+            <div class="pillar-desc">Daily performance reviews — pausing losers, scaling winners, and reallocating budgets based on real numbers.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">💬</div>
+          <div>
+            <div class="pillar-title">WhatsApp Funnel Strategy</div>
+            <div class="pillar-desc">Optimizing for query quality and order confirmation rate — not just conversation volume.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASE STUDIES ════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">Real Campaigns. Real Results.</h2>
+    <div class="divider"></div>
+
+    <!-- CS 1: WALIQSA -->
+    <div class="cs-card fade-in">
+      <div class="cs-header">
+        <div class="cs-num">01</div>
+        <div class="cs-meta">
+          <div class="cs-tags">
+            <span class="tag accent">Current Role</span>
+            <span class="tag">Meta Ads</span>
+            <span class="tag">TikTok Ads</span>
+            <span class="tag">WhatsApp Funnel</span>
+            <span class="tag">UAE Market</span>
+          </div>
+          <div class="cs-title">Waliqsa — UAE Kitchen Cookware Brand</div>
+          <div class="cs-subtitle">End-to-end Meta & TikTok ad management · May 2026 – Present · Solo account ownership</div>
+        </div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-kpis">
+          <div class="cs-kpi"><div class="v">0.40 AED</div><div class="l">Best CPR</div></div>
+          <div class="cs-kpi"><div class="v">2.41%</div><div class="l">Best CTR</div></div>
+          <div class="cs-kpi"><div class="v">1,053+</div><div class="l">WA Convs.</div></div>
+          <div class="cs-kpi"><div class="v">45,162</div><div class="l">Total Reach</div></div>
+          <div class="cs-kpi"><div class="v">0.81 AED</div><div class="l">Avg. CPA</div></div>
+          <div class="cs-kpi"><div class="v">0.50 AED</div><div class="l">Avg. CPC</div></div>
+        </div>
+
+        <div class="cs-block-title">Campaign-by-Campaign Breakdown</div>
+        <table class="campaign-table">
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Conversations</th>
+              <th>Reach</th>
+              <th>CPR</th>
+              <th>CTR (Link)</th>
+              <th>CPC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>Eid 3-Day WA Push<span class="badge-best">Best</span></td>
+              <td class="best">205</td>
+              <td>8,355</td>
+              <td class="best">0.40 AED</td>
+              <td class="best">2.41%</td>
+              <td class="best">0.29 AED</td>
+            </tr>
+            <tr>
+              <td>Weekend 10% Disc + Customer</td>
+              <td>144</td>
+              <td class="best">11,021</td>
+              <td>0.76 AED</td>
+              <td>1.38%</td>
+              <td>0.54 AED</td>
+            </tr>
+            <tr>
+              <td>Urdu Cookware 199AED</td>
+              <td>82</td>
+              <td>9,934</td>
+              <td>1.35 AED</td>
+              <td>1.07%</td>
+              <td>0.74 AED</td>
+            </tr>
+            <tr>
+              <td>EID DEALS</td>
+              <td>105</td>
+              <td>8,473</td>
+              <td>1.22 AED</td>
+              <td>1.16%</td>
+              <td>0.79 AED</td>
+            </tr>
+            <tr>
+              <td>Arabic Kitchen Cookware Set</td>
+              <td>9</td>
+              <td>2,245</td>
+              <td>3.17 AED</td>
+              <td>0.57%</td>
+              <td>1.78 AED</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:28px;">
+          <div class="cs-grid">
+            <div>
+              <div class="cs-block-title">Strategy Used</div>
+              <ul class="cs-list">
+                <li>WhatsApp Messaging objective campaigns — aligned to brand's query-first conversion model</li>
+                <li>ABO testing to validate audiences before CBO scaling</li>
+                <li>Broad + interest-based + geo targeting tested across campaigns</li>
+                <li>Hook-first short-form video creatives edited from raw client clips</li>
+                <li>Daily performance review — pause losers, scale winners, reallocate budget</li>
+                <li>Creative direction: advised client on next content requirements based on data</li>
+              </ul>
+            </div>
+            <div>
+              <div class="cs-block-title">What I Managed</div>
+              <ul class="cs-list">
+                <li>Full ad account ownership from day one (joined May 13, 2026)</li>
+                <li>Meta Ads + TikTok Ads simultaneously</li>
+                <li>Both paid campaigns AND organic social content (video editing daily)</li>
+                <li>WhatsApp funnel quality — reducing unqualified conversations</li>
+                <li>Budget allocation across 8 campaigns</li>
+                <li>Client communication on creative needs and performance updates</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-outcome">
+          <div class="cs-outcome-title">Key Outcome</div>
+          <p>Generated 1,053+ WhatsApp messaging conversations across 8 campaigns with 45,162 total reach at an average 0.81 AED CPA — within the first few weeks of account ownership. Best-performing campaign (Eid 3-Day Push) achieved 0.40 AED CPR and 2.41% link CTR with 0.29 AED CPC — the strongest result in the account's history.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CS 2: WEDDING BRAND -->
+    <div class="cs-card fade-in">
+      <div class="cs-header">
+        <div class="cs-num">02</div>
+        <div class="cs-meta">
+          <div class="cs-tags">
+            <span class="tag">Meta Ads</span>
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Seasonal Campaign</span>
+            <span class="tag">Pakistan Market</span>
+          </div>
+          <div class="cs-title">Wedding Products Brand — Seasonal Sales Campaign</div>
+          <div class="cs-subtitle">Solo Meta Ads management · 2025 · Custom nikah folders, wedding dupattas & bridal gifting</div>
+        </div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-grid">
+          <div>
+            <div class="cs-block-title">The Challenge</div>
+            <ul class="cs-list">
+              <li>Active social presence but zero structured paid ad strategy</li>
+              <li>Tight seasonal window — wedding season followed by Ramzan</li>
+              <li>No prior campaign data to build on</li>
+              <li>Needed to generate purchases fast without wasting budget on learning</li>
+            </ul>
+            <div class="cs-block-title" style="margin-top:20px;">Strategy Implemented</div>
+            <ul class="cs-list">
+              <li>Full ad account audit — identified structural inefficiencies and wasteful spend</li>
+              <li>Rebuilt campaign architecture from scratch (ABO testing framework)</li>
+              <li>Tested: broad audience, interest-based (wedding, gifting, customization), geo segments</li>
+              <li>Hook-based creatives: personalization, wedding sentiment, gifting appeal angles</li>
+              <li>Maintained creative consistency during testing phase to isolate audience performance</li>
+              <li>Monitored CTR, CPC, CPA daily — refined bids and placements in real time</li>
+            </ul>
+          </div>
+          <div>
+            <div class="cs-block-title">What Was Achieved</div>
+            <ul class="cs-list">
+              <li>Strong early traction and engagement in initial campaign phase</li>
+              <li>Identified high-converting audience segments for scaling</li>
+              <li>Built retargeting foundation for warm audience conversion</li>
+              <li>Improved overall account health and delivery efficiency post-audit</li>
+              <li>Contributed to strong sales performance during peak wedding season window</li>
+            </ul>
+            <div class="cs-outcome" style="margin-top:20px;">
+              <div class="cs-outcome-title">Note on Data</div>
+              <p>Client stopped business operations after project completion. Dashboard screenshots are not publicly shareable due to client-side access limitations — but performance context and strategy are documented above.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CS 3: INTERNSHIP -->
+    <div class="cs-card fade-in">
+      <div class="cs-header">
+        <div class="cs-num">03</div>
+        <div class="cs-meta">
+          <div class="cs-tags">
+            <span class="tag">Team Environment</span>
+            <span class="tag">Meta Ads</span>
+            <span class="tag">E-Commerce Scale</span>
+            <span class="tag">Shopify</span>
+          </div>
+          <div class="cs-title">High-Scale Meta Ads System — Performance Marketing Internship</div>
+          <div class="cs-subtitle">Marketing by Mujtaba · 2023–2024 · Team-managed e-commerce account (support & learning role)</div>
+        </div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-kpis">
+          <div class="cs-kpi"><div class="v">4,500+</div><div class="l">Purchases (Team)</div></div>
+          <div class="cs-kpi"><div class="v">PKR 5.7M+</div><div class="l">Tracked Revenue</div></div>
+          <div class="cs-kpi"><div class="v">~9x</div><div class="l">Avg. ROAS</div></div>
+          <div class="cs-kpi"><div class="v">13x+</div><div class="l">Peak ROAS</div></div>
+        </div>
+        <div class="cs-grid">
+          <div>
+            <div class="cs-block-title">How the System Was Structured</div>
+            <ul class="cs-list">
+              <li>Full-funnel account architecture: TOFU (demand creation) → MOFU (intent building) → BOFU (conversion + retargeting)</li>
+              <li>Each stage had its own objective, tailored creatives, and clear KPIs</li>
+              <li>Structure maintained ROAS stability even as ad spend scaled</li>
+              <li>Single ad set drove 500+ purchases — creative and audience alignment at scale</li>
+            </ul>
+          </div>
+          <div>
+            <div class="cs-block-title">My Contribution & What I Learned</div>
+            <ul class="cs-list">
+              <li>Supported campaign and ad-set performance reviews across live accounts</li>
+              <li>Analyzed CTR, CPA, and ROAS trends — contributed to optimization decisions</li>
+              <li>Assisted with Shopify ↔ Meta Ads performance tracking</li>
+              <li>Observed how high-performing ad sets are identified and scaled responsibly</li>
+              <li>Learned that ROAS is protected by structure and creative quality — not shortcuts</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cs-outcome">
+          <div class="cs-outcome-title">Transparency Note</div>
+          <p>These results reflect a team-managed performance system, not individual ownership. My role was support and learning. I've shared this experience because it shaped how I think about campaign architecture, scaling, and data-driven decision making — and it's verifiable through the screenshots in my original portfolio.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CS 4: UAE TECH -->
+    <div class="cs-card fade-in">
+      <div class="cs-header">
+        <div class="cs-num">04</div>
+        <div class="cs-meta">
+          <div class="cs-tags">
+            <span class="tag">UAE Market</span>
+            <span class="tag">Offline → Online</span>
+            <span class="tag">Meta Setup</span>
+            <span class="tag">TikTok Organic</span>
+          </div>
+          <div class="cs-title">UAE Tech Retail Store — Offline-to-Online Launch</div>
+          <div class="cs-subtitle">Full digital setup + paid ads roadmap · 2024–2025 · Mobile phones, laptops & electronics</div>
+        </div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-kpis">
+          <div class="cs-kpi"><div class="v">11,528</div><div class="l">FB Views (Organic)</div></div>
+          <div class="cs-kpi"><div class="v">1.4K</div><div class="l">FB Interactions</div></div>
+          <div class="cs-kpi"><div class="v">6,214</div><div class="l">TikTok Views</div></div>
+          <div class="cs-kpi"><div class="v">2,726</div><div class="l">IG Views</div></div>
+        </div>
+        <div class="cs-grid">
+          <div>
+            <div class="cs-block-title">The Approach</div>
+            <ul class="cs-list">
+              <li>Built Facebook, Instagram & TikTok business presence from zero</li>
+              <li>Published organic content first to validate audience interest before paid spend</li>
+              <li>Monitored views, interactions, and watch time to assess product-market alignment</li>
+              <li>Used organic signals to guide future paid ads creative strategy</li>
+              <li>Prepared full Meta Ads launch roadmap: audience research, creative brief, campaign structure</li>
+              <li>Set up Meta Pixel and conversion tracking prerequisites</li>
+            </ul>
+          </div>
+          <div>
+            <div class="cs-block-title">Why This Matters</div>
+            <ul class="cs-list">
+              <li>Organic content generated 11,528 FB views, 1.4K interactions, 4+ hours watch time — all without a single dirham in ad spend</li>
+              <li>TikTok showed strong profile discovery and engagement signals indicating audience-product fit</li>
+              <li>Ads were intentionally postponed due to delayed client creatives — protecting budget and ensuring stronger launch</li>
+              <li>Demonstrates my approach: observe first, validate, then spend</li>
+            </ul>
+            <div class="cs-outcome" style="margin-top:16px;">
+              <div class="cs-outcome-title">Strategic Takeaway</div>
+              <p>Organic validation before paid spend reduces wasted budget. This project reinforced that the best paid campaigns are built on content that already resonates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SKILLS ══════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">Skills & Tools</div>
+    <h2 class="section-title">What I Bring to Your Brand</h2>
+    <div class="divider"></div>
+    <div class="skills-grid fade-in">
+      <div class="skill-card">
+        <div class="skill-card-icon">📣</div>
+        <div class="skill-card-title">Paid Advertising</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Meta Ads Manager</span>
+          <span class="skill-tag">TikTok Ads</span>
+          <span class="skill-tag">ABO / CBO</span>
+          <span class="skill-tag">CPA Optimization</span>
+          <span class="skill-tag">CTR Optimization</span>
+          <span class="skill-tag">ROAS Tracking</span>
+          <span class="skill-tag">WhatsApp Funnels</span>
+          <span class="skill-tag">Retargeting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🎨</div>
+        <div class="skill-card-title">Creative & Content</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Creative Testing</span>
+          <span class="skill-tag">Hook Writing</span>
+          <span class="skill-tag">Ad Copywriting</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">CapCut</span>
+          <span class="skill-tag">Short-Form Video</span>
+          <span class="skill-tag">Content Direction</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🔍</div>
+        <div class="skill-card-title">Research & Strategy</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Audience Research</span>
+          <span class="skill-tag">Broad Targeting</span>
+          <span class="skill-tag">Interest Targeting</span>
+          <span class="skill-tag">Geo Targeting</span>
+          <span class="skill-tag">Buyer Psychology</span>
+          <span class="skill-tag">Offer Positioning</span>
+          <span class="skill-tag">Ubersuggest</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📦</div>
+        <div class="skill-card-title">E-Commerce & Tracking</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Shopify</span>
+          <span class="skill-tag">Meta Pixel</span>
+          <span class="skill-tag">Conversion Events</span>
+          <span class="skill-tag">GA4 (Basic)</span>
+          <span class="skill-tag">Product Catalog</span>
+          <span class="skill-tag">WooCommerce</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📈</div>
+        <div class="skill-card-title">Analytics & Reporting</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Performance Reporting</span>
+          <span class="skill-tag">Google Sheets</span>
+          <span class="skill-tag">Meta Ads Library</span>
+          <span class="skill-tag">Meta Business Suite</span>
+          <span class="skill-tag">FB Insights</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🤖</div>
+        <div class="skill-card-title">AI & Productivity</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ChatGPT</span>
+          <span class="skill-tag">Claude AI</span>
+          <span class="skill-tag">Gemini</span>
+          <span class="skill-tag">Google Flow</span>
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">Google Docs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PHILOSOPHY ══════════════════════════════════════════════════ -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">How I Think</div>
+    <h2 class="section-title">My Performance Marketing Philosophy</h2>
+    <div class="divider"></div>
+    <div class="philosophy-grid fade-in">
+      <div class="p-card">
+        <div class="p-card-num">01</div>
+        <div class="p-card-title">Validate Before Spending</div>
+        <div class="p-card-desc">Organic signals tell you what resonates before you commit budget. I test content demand before scaling with paid ads — this protects budget and improves creative performance from launch.</div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-num">02</div>
+        <div class="p-card-title">Structure Protects ROAS</div>
+        <div class="p-card-desc">ROAS isn't maintained by luck — it's maintained by clean account architecture, proper funnel stages, and disciplined campaign management. I build for stability, not just early wins.</div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-num">03</div>
+        <div class="p-card-title">Creatives Do the Targeting</div>
+        <div class="p-card-desc">With Meta's Andromeda updates, over-targeting hurts more than it helps. I let strong creatives attract the right audience — focusing on hooks, angles, and formats rather than narrow interest stacking.</div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-num">04</div>
+        <div class="p-card-title">Data + Decision Logic</div>
+        <div class="p-card-desc">Numbers only matter if they lead to clear decisions. I review performance daily — not to produce reports, but to act: pause what isn't working, scale what is, and understand why.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ════════════════════════════════════════════════════════ -->
+<section class="cta">
+  <div class="container">
+    <h2>Ready to Scale Your Brand?</h2>
+    <p>I'm actively looking for performance marketing roles with e-commerce brands and agencies. Let's talk results.</p>
+    <div class="cta-buttons">
+      <a href="mailto:marketingbymehak@gmail.com" class="btn btn-primary">✉ Email Me</a>
+      <a href="https://wa.me/923365472280" class="btn btn-ghost">💬 WhatsApp</a>
+      <a href="https://linkedin.com/in/trackwithmehak" class="btn btn-ghost" target="_blank">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
